@@ -1,7 +1,12 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><title>NEXMATE AI Assistant</title><style>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXMATE AI Assistant</title>
+
+<style>
 * {
     margin: 0;
     padding: 0;
@@ -28,7 +33,7 @@ body {
 }
 
 header {
-    height: 70px;
+    min-height: 70px;
     padding: 0 20px;
     display: flex;
     align-items: center;
@@ -180,7 +185,8 @@ main {
     max-width: 800px;
     margin: auto;
     display: flex;
-    gap: 10px;
+    gap: 8px;
+    align-items: center;
     background: var(--card);
     border: 1px solid var(--border);
     padding: 8px;
@@ -201,22 +207,50 @@ input {
 .send {
     background: var(--accent);
     color: white;
-    padding: 12px 19px;
+    padding: 12px 16px;
 }
 
-.send:disabled {
+.mic {
+    background: #252e46;
+    color: white;
+    padding: 12px 14px;
+    font-size: 18px;
+    min-width: 45px;
+}
+
+.mic.listening {
+    background: #e04455;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
+}
+
+#voiceStatus {
+    text-align: center;
+    font-size: 12px;
+    color: var(--accent);
+    margin-top: 9px;
+    min-height: 15px;
 }
 
 .note {
     text-align: center;
     font-size: 11px;
     color: var(--muted);
-    margin-top: 12px;
+    margin-top: 10px;
 }
 
 @media(max-width:600px) {
+
     header {
         padding: 0 12px;
     }
@@ -246,123 +280,289 @@ input {
         padding: 10px;
         font-size: 11px;
     }
+
+    .input-box {
+        gap: 5px;
+    }
+
+    .mic {
+        padding: 11px;
+    }
+
+    .send {
+        padding: 12px;
+    }
 }
-</style></head><body><header><div class="logo">
-    NEXMATE
-    <span>AI ASSISTANT</span>
-</div>
+</style>
+</head>
 
-<div class="actions">
+<body>
 
-    <button class="home"
-    onclick="location.href='index.html'">
-        ← Dashboard
-    </button>
+<header>
 
-    <button class="newchat"
-    onclick="newChat()">
-        + New Chat
-    </button>
-
-</div>
-
-</header><main id="chat"><section class="welcome" id="welcome">
-
-    <div class="badge">
-        ✨ POWERED BY GEMINI AI
+    <div class="logo">
+        NEXMATE
+        <span>AI ASSISTANT</span>
     </div>
 
-    <h1>
-        Hello! Welcome to <span>NEXMATE</span>
-    </h1>
+    <div class="actions">
 
-    <p>
-        What would you like to explore today?
-    </p>
+        <button class="home"
+        onclick="location.href='index.html'">
+            ← Dashboard
+        </button>
 
-</section>
+        <button class="newchat"
+        onclick="newChat()">
+            + New Chat
+        </button>
 
-<section class="suggestions" id="suggestions">
+    </div>
 
-    <button class="suggestion"
-    onclick="useSuggestion('Explain artificial intelligence in simple words.')">
+</header>
 
-        <strong>🧠 Learn Something</strong>
-        <small>Explore new topics and ideas.</small>
+<main id="chat">
 
-    </button>
+    <section class="welcome" id="welcome">
 
-    <button class="suggestion"
-    onclick="useSuggestion('Help me write a professional email.')">
+        <div class="badge">
+            ✨ POWERED BY GEMINI AI
+        </div>
 
-        <strong>📧 Write an Email</strong>
-        <small>Create professional messages.</small>
+        <h1>
+            Hello! Welcome to <span>NEXMATE</span>
+        </h1>
 
-    </button>
+        <p>
+            What would you like to explore today?
+        </p>
 
-    <button class="suggestion"
-    onclick="useSuggestion('Give me five creative business ideas.')">
+    </section>
 
-        <strong>💡 Generate Ideas</strong>
-        <small>Discover creative possibilities.</small>
+    <section class="suggestions" id="suggestions">
 
-    </button>
+        <button class="suggestion"
+        onclick="useSuggestion('Explain artificial intelligence in simple words.')">
 
-    <button class="suggestion"
-    onclick="useSuggestion('Help me summarize a long text.')">
+            <strong>🧠 Learn Something</strong>
+            <small>Explore new topics and ideas.</small>
 
-        <strong>📚 Summarize Text</strong>
-        <small>Make information easier to understand.</small>
+        </button>
 
-    </button>
+        <button class="suggestion"
+        onclick="useSuggestion('Help me write a professional email.')">
 
-</section>
+            <strong>📧 Write an Email</strong>
+            <small>Create professional messages.</small>
 
-<div id="messages"></div>
+        </button>
 
-</main><div class="input-area"><div class="input-box">
+        <button class="suggestion"
+        onclick="useSuggestion('Give me five creative business ideas.')">
 
-    <input
-        id="prompt"
-        type="text"
-        placeholder="Message NEXMATE..."
-        autocomplete="off"
-    >
+            <strong>💡 Generate Ideas</strong>
+            <small>Discover creative possibilities.</small>
 
-    <button
-        class="send"
-        id="sendButton"
-        onclick="sendMessage()"
-    >
-        ➤
-    </button>
+        </button>
+
+        <button class="suggestion"
+        onclick="useSuggestion('Help me summarize a long text.')">
+
+            <strong>📚 Summarize Text</strong>
+            <small>Make information easier to understand.</small>
+
+        </button>
+
+    </section>
+
+    <div id="messages"></div>
+
+</main>
+
+<div class="input-area">
+
+    <div class="input-box">
+
+        <input
+            id="prompt"
+            type="text"
+            placeholder="Message NEXMATE..."
+            autocomplete="off"
+        >
+
+        <!-- MICROPHONE BUTTON -->
+
+        <button
+            class="mic"
+            id="micButton"
+            onclick="toggleMic()"
+            title="Voice input"
+            aria-label="Voice input"
+        >
+            🎤
+        </button>
+
+        <button
+            class="send"
+            id="sendButton"
+            onclick="sendMessage()"
+        >
+            ➤
+        </button>
+
+    </div>
+
+    <div id="voiceStatus"></div>
+
+    <div class="note">
+        NEXMATE AI can make mistakes. Verify important information.
+    </div>
 
 </div>
 
-<div class="note">
-    NEXMATE AI can make mistakes. Verify important information.
-</div>
-
-</div><script>
+<script>
 
 // BACKEND CONNECTION
+
 const API_URL = "/api/chat";
 
 const input = document.getElementById("prompt");
 const messages = document.getElementById("messages");
 const chat = document.getElementById("chat");
+
 const sendButton = document.getElementById("sendButton");
+const micButton = document.getElementById("micButton");
+const voiceStatus = document.getElementById("voiceStatus");
 
 let history = [];
 let busy = false;
 
 
+// VOICE RECOGNITION
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let recognition = null;
+let listening = false;
+
+if (SpeechRecognition) {
+
+    recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+
+    recognition.continuous = false;
+
+    recognition.interimResults = true;
+
+    recognition.onstart = function() {
+
+        listening = true;
+
+        micButton.classList.add("listening");
+
+        micButton.textContent = "🔴";
+
+        voiceStatus.textContent = "Listening... Speak now";
+
+    };
+
+    recognition.onresult = function(event) {
+
+        let transcript = "";
+
+        for (
+            let i = event.resultIndex;
+            i < event.results.length;
+            i++
+        ) {
+
+            transcript += event.results[i][0].transcript;
+
+        }
+
+        input.value = transcript;
+
+    };
+
+    recognition.onend = function() {
+
+        listening = false;
+
+        micButton.classList.remove("listening");
+
+        micButton.textContent = "🎤";
+
+        voiceStatus.textContent =
+            input.value.trim()
+            ? "Voice converted to text. Press ➤ to send."
+            : "";
+
+    };
+
+    recognition.onerror = function(event) {
+
+        listening = false;
+
+        micButton.classList.remove("listening");
+
+        micButton.textContent = "🎤";
+
+        voiceStatus.textContent =
+            "Microphone error: " + event.error;
+
+    };
+
+}
+
+
+// TOGGLE MICROPHONE
+
+function toggleMic() {
+
+    if (!recognition) {
+
+        voiceStatus.textContent =
+            "Voice recognition is not supported in this browser. Try Chrome.";
+
+        return;
+
+    }
+
+    if (listening) {
+
+        recognition.stop();
+
+    } else {
+
+        try {
+
+            voiceStatus.textContent = "";
+
+            recognition.start();
+
+        } catch(error) {
+
+            voiceStatus.textContent =
+                "Please try the microphone again.";
+
+        }
+
+    }
+
+}
+
+
 // DISPLAY MESSAGE
+
 function addMessage(text, type) {
 
     const div = document.createElement("div");
 
     div.className = "message " + type;
+
     div.textContent = text;
 
     messages.appendChild(div);
@@ -370,24 +570,36 @@ function addMessage(text, type) {
     chat.scrollTop = chat.scrollHeight;
 
     return div;
+
 }
 
 
 // SEND MESSAGE TO GEMINI
+
 async function sendMessage() {
 
     const text = input.value.trim();
 
     if (!text || busy) return;
 
+    if (listening) {
+
+        recognition.stop();
+
+    }
+
     document.getElementById("welcome").style.display = "none";
+
     document.getElementById("suggestions").style.display = "none";
 
     addMessage(text, "user");
 
     input.value = "";
 
+    voiceStatus.textContent = "";
+
     busy = true;
+
     sendButton.disabled = true;
 
     const loading = addMessage(
@@ -411,7 +623,9 @@ async function sendMessage() {
             },
 
             body: JSON.stringify({
+
                 messages: history.slice(-12)
+
             })
 
         });
@@ -435,11 +649,14 @@ async function sendMessage() {
         loading.textContent = data.answer;
 
         history.push({
+
             role: "model",
+
             text: data.answer
+
         });
 
-    } catch (error) {
+    } catch(error) {
 
         loading.textContent =
             "Sorry! " + error.message;
@@ -451,7 +668,9 @@ async function sendMessage() {
     } finally {
 
         busy = false;
+
         sendButton.disabled = false;
+
         input.focus();
 
         chat.scrollTop = chat.scrollHeight;
@@ -462,22 +681,33 @@ async function sendMessage() {
 
 
 // SUGGESTION BUTTONS
+
 function useSuggestion(text) {
 
     input.value = text;
+
     input.focus();
 
 }
 
 
-// START NEW CHAT
+// NEW CHAT
+
 function newChat() {
+
+    if (listening) {
+
+        recognition.stop();
+
+    }
 
     messages.innerHTML = "";
 
     history = [];
 
     input.value = "";
+
+    voiceStatus.textContent = "";
 
     document.getElementById("welcome").style.display = "block";
 
@@ -489,6 +719,7 @@ function newChat() {
 
 
 // ENTER KEY
+
 input.addEventListener("keydown", function(event) {
 
     if (event.key === "Enter") {
@@ -499,5 +730,7 @@ input.addEventListener("keydown", function(event) {
 
 });
 
-</script></body>
+</script>
+
+</body>
 </html>
