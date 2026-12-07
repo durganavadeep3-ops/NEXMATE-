@@ -247,11 +247,13 @@ input {
         font-size: 11px;
     }
 }
-</style></head><body><header>
-    <div class="logo">
-        NEXMATE
-        <span>AI ASSISTANT</span>
-    </div><div class="actions">
+</style></head><body><header><div class="logo">
+    NEXMATE
+    <span>AI ASSISTANT</span>
+</div>
+
+<div class="actions">
+
     <button class="home"
     onclick="location.href='index.html'">
         ← Dashboard
@@ -261,9 +263,11 @@ input {
     onclick="newChat()">
         + New Chat
     </button>
+
 </div>
 
 </header><main id="chat"><section class="welcome" id="welcome">
+
     <div class="badge">
         ✨ POWERED BY GEMINI AI
     </div>
@@ -275,32 +279,41 @@ input {
     <p>
         What would you like to explore today?
     </p>
+
 </section>
 
 <section class="suggestions" id="suggestions">
 
     <button class="suggestion"
     onclick="useSuggestion('Explain artificial intelligence in simple words.')">
+
         <strong>🧠 Learn Something</strong>
         <small>Explore new topics and ideas.</small>
+
     </button>
 
     <button class="suggestion"
     onclick="useSuggestion('Help me write a professional email.')">
+
         <strong>📧 Write an Email</strong>
         <small>Create professional messages.</small>
+
     </button>
 
     <button class="suggestion"
     onclick="useSuggestion('Give me five creative business ideas.')">
+
         <strong>💡 Generate Ideas</strong>
         <small>Discover creative possibilities.</small>
+
     </button>
 
     <button class="suggestion"
     onclick="useSuggestion('Help me summarize a long text.')">
+
         <strong>📚 Summarize Text</strong>
         <small>Make information easier to understand.</small>
+
     </button>
 
 </section>
@@ -328,7 +341,8 @@ input {
 
 </div><script>
 
-const API_URL = "https://nexmate-2jpo.onrender.com/api/chat";
+// BACKEND CONNECTION
+const API_URL = "/api/chat";
 
 const input = document.getElementById("prompt");
 const messages = document.getElementById("messages");
@@ -364,6 +378,7 @@ async function sendMessage() {
     addMessage(text, "user");
 
     input.value = "";
+
     busy = true;
     sendButton.disabled = true;
 
@@ -396,11 +411,13 @@ async function sendMessage() {
         const data = await response.json();
 
         if (!response.ok) {
-            throw new Error(data.error || "AI request failed");
+            throw new Error(
+                data.error || "AI request failed"
+            );
         }
 
         if (!data.answer) {
-            throw new Error("No answer received from the AI.");
+            throw new Error("No answer received from AI.");
         }
 
         loading.textContent = data.answer;
