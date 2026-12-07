@@ -8,13 +8,13 @@ const app = express();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Website files are in the main NEXMATE folder
-const website = path.join(__dirname, "..");
+// Frontend folder location
+const website = path.join(__dirname, "..", "frontend");
 
 // Parse JSON requests
 app.use(express.json({ limit: "20kb" }));
 
-// Serve website files
+// Serve frontend files
 app.use(express.static(website));
 
 // Homepage
@@ -55,7 +55,6 @@ const messages = req.body?.messages;
     }
 
     const contents = messages.map(message => {
-
         if (
             !message ||
             !["user", "model"].includes(message.role) ||
@@ -70,7 +69,6 @@ const messages = req.body?.messages;
             role: message.role,
             parts: [{ text: message.text }]
         };
-
     });
 
     const ai = new GoogleGenAI({
@@ -91,13 +89,11 @@ const messages = req.body?.messages;
     });
 
 } catch (error) {
-
     console.error("NEXMATE ERROR:", error);
 
     res.status(500).json({
         error: "NEX AI encountered an error. Please try again."
     });
-
 }
 
 });
