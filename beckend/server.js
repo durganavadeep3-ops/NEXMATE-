@@ -7,9 +7,9 @@ const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const website = path.join(__dirname, "..");
+const website = path.join(__dirname, "..", "frontend");
 
-app.use(express.json({ limit: "20kb" }));
+app.use(express.static(website));
 
 app.get("/", (req, res) => {
     res.sendFile(path.join(website, "index.html"));
