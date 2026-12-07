@@ -43,6 +43,8 @@ body.light {
     min-height: 100vh;
 }
 
+/* SIDEBAR */
+
 .sidebar {
     width: 250px;
     background: var(--panel);
@@ -99,6 +101,8 @@ body.light {
     margin-top: auto;
 }
 
+/* MAIN */
+
 .main {
     flex: 1;
     min-width: 0;
@@ -141,6 +145,8 @@ header {
     margin: auto;
 }
 
+/* WELCOME */
+
 .welcome {
     text-align: center;
     margin: 55px auto 40px;
@@ -170,6 +176,8 @@ header {
     font-size: 15px;
     line-height: 1.6;
 }
+
+/* INPUT */
 
 .chat-box {
     max-width: 760px;
@@ -205,12 +213,30 @@ header {
     cursor: pointer;
 }
 
+.mic-btn {
+    background: var(--panel);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-size: 19px;
+}
+
+.mic-btn.listening {
+    background: #6553ce;
+    color: white;
+    border-color: var(--accent);
+}
+
 .note {
     color: var(--muted);
     font-size: 11px;
     text-align: center;
     margin-top: 12px;
 }
+
+/* TOOLS */
 
 .section-title {
     margin: 45px 0 18px;
@@ -253,6 +279,8 @@ header {
     line-height: 1.5;
 }
 
+/* PAGE SECTIONS */
+
 .page-section {
     display: none;
 }
@@ -260,6 +288,8 @@ header {
 .page-section.active {
     display: block;
 }
+
+/* MOBILE */
 
 .menu-btn {
     display: none;
@@ -302,6 +332,24 @@ header {
     .tools {
         grid-template-columns: 1fr;
     }
+
+    .input-box {
+        gap: 6px;
+    }
+
+    .input-box input {
+        font-size: 13px;
+        padding: 9px 5px;
+    }
+
+    .mic-btn {
+        padding: 8px 10px;
+    }
+
+    .send-btn {
+        padding: 10px;
+        font-size: 12px;
+    }
 }
 </style>
 </head>
@@ -309,6 +357,8 @@ header {
 <body>
 
 <div class="app">
+
+<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
@@ -341,9 +391,12 @@ header {
 
 </aside>
 
+<!-- MAIN -->
+
 <main class="main">
 
 <header>
+
     <div style="display:flex;align-items:center;gap:12px;">
         <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
         <div class="header-title">NEXMATE Workspace</div>
@@ -353,105 +406,135 @@ header {
         <button class="icon-btn" onclick="toggleTheme()">🌙</button>
         <button class="icon-btn" onclick="openAI()">🤖 NEX AI</button>
     </div>
+
 </header>
 
 <div class="content">
 
-    <section id="homeSection" class="page-section active">
+<!-- HOME -->
 
-        <div class="welcome">
-            <div class="badge">✦ YOUR PERSONAL AI WORKSPACE</div>
+<section id="homeSection" class="page-section active">
 
-            <h1>Welcome to <span>NEXMATE</span></h1>
+    <div class="welcome">
 
-            <p>
-                Your ideas deserve intelligence.<br>
-                Start creating, learning and exploring with NEX AI.
-            </p>
-        </div>
+        <div class="badge">✦ YOUR PERSONAL AI WORKSPACE</div>
 
-        <div class="chat-box">
-            <div class="input-box">
-                <input
-                    type="text"
-                    id="homeInput"
-                    placeholder="Ask NEX AI anything..."
-                    onkeydown="if(event.key==='Enter') sendToAI()"
-                >
+        <h1>Welcome to <span>NEXMATE</span></h1>
 
-                <button class="send-btn" onclick="sendToAI()">
-                    Send ➤
-                </button>
-            </div>
+        <p>
+            Your ideas deserve intelligence.<br>
+            Start creating, learning and exploring with NEX AI.
+        </p>
 
-            <div class="note">
-                NEX AI can make mistakes. Check important information.
-            </div>
-        </div>
+    </div>
 
-        <h2 class="section-title">Explore Your Workspace</h2>
+    <div class="chat-box">
 
-        <div class="tools">
+        <div class="input-box">
 
-            <div class="tool-card" onclick="openAI()">
-                <div class="tool-icon">🤖</div>
-                <h3>NEX AI Assistant</h3>
-                <p>Chat with your personal AI assistant and explore new ideas.</p>
-            </div>
+            <input
+                type="text"
+                id="homeInput"
+                placeholder="Ask NEX AI anything..."
+                onkeydown="if(event.key==='Enter') sendToAI()"
+            >
 
-            <div class="tool-card" onclick="openAI()">
-                <div class="tool-icon">✍️</div>
-                <h3>AI Writing</h3>
-                <p>Get help creating messages, ideas and written content.</p>
-            </div>
+            <button
+                class="mic-btn"
+                id="micBtn"
+                onclick="startVoiceSearch()"
+                title="Voice input"
+                aria-label="Start voice input"
+            >🎤</button>
 
-            <div class="tool-card" onclick="openAI()">
-                <div class="tool-icon">📚</div>
-                <h3>AI Learning</h3>
-                <p>Explore concepts and get help understanding new topics.</p>
-            </div>
-
-            <div class="tool-card" onclick="openAI()">
-                <div class="tool-icon">💡</div>
-                <h3>Creative Ideas</h3>
-                <p>Explore ideas and discover new possibilities.</p>
-            </div>
+            <button class="send-btn" onclick="sendToAI()">
+                Send ➤
+            </button>
 
         </div>
 
-    </section>
-
-    <section id="toolsSection" class="page-section">
-        <h2 class="section-title">✨ AI Tools</h2>
-
-        <div class="tools">
-            <div class="tool-card" onclick="openAI()">
-                <div class="tool-icon">🤖</div>
-                <h3>NEX AI Chat</h3>
-                <p>Open your AI assistant.</p>
-            </div>
-
-            <div class="tool-card" onclick="openAI()">
-                <div class="tool-icon">✍️</div>
-                <h3>AI Writing</h3>
-                <p>Get help with writing tasks.</p>
-            </div>
+        <div class="note" id="voiceStatus">
+            Tap the microphone to speak or type your question.
         </div>
-    </section>
 
-    <section id="historySection" class="page-section">
-        <h2 class="section-title">📚 Chat History</h2>
-        <div class="tool-card">
-            <h3>Your conversations</h3>
-            <p>Chat history storage is coming soon.</p>
+    </div>
+
+    <h2 class="section-title">Explore Your Workspace</h2>
+
+    <div class="tools">
+
+        <div class="tool-card" onclick="openAI()">
+            <div class="tool-icon">🤖</div>
+            <h3>NEX AI Assistant</h3>
+            <p>Chat with your personal AI assistant and explore new ideas.</p>
         </div>
-    </section>
+
+        <div class="tool-card" onclick="openAI()">
+            <div class="tool-icon">✍️</div>
+            <h3>AI Writing</h3>
+            <p>Get help creating messages, ideas and written content.</p>
+        </div>
+
+        <div class="tool-card" onclick="openAI()">
+            <div class="tool-icon">📚</div>
+            <h3>AI Learning</h3>
+            <p>Explore concepts and understand new topics.</p>
+        </div>
+
+        <div class="tool-card" onclick="openAI()">
+            <div class="tool-icon">💡</div>
+            <h3>Creative Ideas</h3>
+            <p>Explore ideas and discover new possibilities.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- AI TOOLS -->
+
+<section id="toolsSection" class="page-section">
+
+    <h2 class="section-title">✨ AI Tools</h2>
+
+    <div class="tools">
+
+        <div class="tool-card" onclick="openAI()">
+            <div class="tool-icon">🤖</div>
+            <h3>NEX AI Chat</h3>
+            <p>Open your AI assistant.</p>
+        </div>
+
+        <div class="tool-card" onclick="openAI()">
+            <div class="tool-icon">✍️</div>
+            <h3>AI Writing</h3>
+            <p>Get help with writing tasks.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HISTORY -->
+
+<section id="historySection" class="page-section">
+
+    <h2 class="section-title">📚 Chat History</h2>
+
+    <div class="tool-card">
+        <h3>Your conversations</h3>
+        <p>Chat history storage is coming soon.</p>
+    </div>
+
+</section>
 
 </div>
 </main>
 </div>
 
 <script>
+
+/* OPEN AI */
 
 function openAI() {
     window.location.href = "/ai.html";
@@ -468,6 +551,64 @@ function sendToAI() {
     openAI();
 }
 
+/* VOICE INPUT */
+
+function startVoiceSearch() {
+
+    const SpeechRecognition =
+        window.SpeechRecognition ||
+        window.webkitSpeechRecognition;
+
+    const input = document.getElementById("homeInput");
+    const status = document.getElementById("voiceStatus");
+    const mic = document.getElementById("micBtn");
+
+    if (!SpeechRecognition) {
+        status.textContent =
+            "Voice input is not supported in this browser. Try Chrome.";
+        return;
+    }
+
+    const recognition = new SpeechRecognition();
+
+    recognition.lang = "en-IN";
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    status.textContent = "Listening... Speak now.";
+    mic.classList.add("listening");
+
+    recognition.onresult = function(event) {
+        const transcript = event.results[0][0].transcript;
+        input.value = transcript;
+        status.textContent = "Voice converted to text. Tap Send to continue.";
+    };
+
+    recognition.onerror = function(event) {
+
+        if (event.error === "not-allowed") {
+            status.textContent =
+                "Microphone permission denied. Allow microphone access in browser settings.";
+        } else {
+            status.textContent =
+                "Voice input failed. Please try again.";
+        }
+    };
+
+    recognition.onend = function() {
+        mic.classList.remove("listening");
+    };
+
+    try {
+        recognition.start();
+    } catch (error) {
+        mic.classList.remove("listening");
+        status.textContent = "Please try the microphone again.";
+    }
+}
+
+/* NAVIGATION */
+
 function showHome() {
     showSection("homeSection");
 }
@@ -481,6 +622,7 @@ function showHistory() {
 }
 
 function showSection(sectionId) {
+
     document.querySelectorAll(".page-section").forEach(section => {
         section.classList.remove("active");
     });
@@ -498,9 +640,13 @@ function newChat() {
     openAI();
 }
 
+/* THEME */
+
 function toggleTheme() {
     document.body.classList.toggle("light");
 }
+
+/* MOBILE MENU */
 
 function toggleMenu() {
     document.getElementById("sidebar").classList.toggle("open");
