@@ -6,337 +6,301 @@
 <title>NEXMATE - AI Workspace</title>
 
 <style>
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-:root{
-    --bg:#080b16;
-    --panel:#101629;
-    --card:#151d32;
-    --text:#ffffff;
-    --muted:#929bb5;
-    --accent:#8875ff;
-    --border:#252e46;
+:root {
+    --bg: #080b16;
+    --panel: #101629;
+    --card: #151d32;
+    --text: #ffffff;
+    --muted: #929bb5;
+    --accent: #8875ff;
+    --border: #252e46;
 }
 
-body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:Arial,sans-serif;
-    min-height:100vh;
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
 }
 
-body.light{
-    --bg:#f4f5fb;
-    --panel:#ffffff;
-    --card:#ffffff;
-    --text:#17182a;
-    --muted:#73788d;
-    --border:#e0e3ef;
+body.light {
+    --bg: #f4f5fb;
+    --panel: #ffffff;
+    --card: #ffffff;
+    --text: #17182a;
+    --muted: #73788d;
+    --border: #e0e3ef;
 }
 
-.app{
-    display:flex;
-    min-height:100vh;
+.app {
+    display: flex;
+    min-height: 100vh;
 }
 
-/* SIDEBAR */
-
-.sidebar{
-    width:250px;
-    background:var(--panel);
-    border-right:1px solid var(--border);
-    padding:25px 17px;
-    display:flex;
-    flex-direction:column;
-    flex-shrink:0;
+.sidebar {
+    width: 250px;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    padding: 25px 17px;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
 }
 
-.logo{
-    font-size:25px;
-    font-weight:bold;
-    color:var(--accent);
-    margin-bottom:35px;
-    letter-spacing:1px;
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--accent);
+    margin-bottom: 35px;
+    letter-spacing: 1px;
 }
 
-.logo small{
-    display:block;
-    font-size:10px;
-    color:var(--muted);
-    margin-top:5px;
-    letter-spacing:3px;
+.logo small {
+    display: block;
+    font-size: 10px;
+    color: var(--muted);
+    margin-top: 5px;
+    letter-spacing: 3px;
 }
 
-.nav-title{
-    font-size:11px;
-    color:var(--muted);
-    margin:20px 10px 12px;
+.nav-title {
+    font-size: 11px;
+    color: var(--muted);
+    margin: 20px 10px 12px;
 }
 
-.nav button{
-    display:block;
-    width:100%;
-    padding:13px;
-    border:0;
-    background:transparent;
-    color:var(--muted);
-    text-align:left;
-    border-radius:9px;
-    margin-bottom:5px;
-    cursor:pointer;
-    font-size:14px;
+.nav button {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    border-radius: 9px;
+    margin-bottom: 5px;
+    cursor: pointer;
+    font-size: 14px;
 }
 
 .nav button:hover,
-.nav button.active{
-    background:var(--card);
-    color:var(--accent);
+.nav button.active {
+    background: var(--card);
+    color: var(--accent);
 }
 
-.sidebar-bottom{
-    margin-top:auto;
+.sidebar-bottom {
+    margin-top: auto;
 }
 
-/* MAIN */
-
-.main{
-    flex:1;
-    min-width:0;
-    display:flex;
-    flex-direction:column;
+.main {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
 }
 
-header{
-    height:70px;
-    border-bottom:1px solid var(--border);
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    padding:0 28px;
+header {
+    min-height: 70px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 28px;
 }
 
-.header-title{
-    font-size:17px;
-    font-weight:bold;
+.header-title {
+    font-size: 17px;
+    font-weight: bold;
 }
 
-.header-actions{
-    display:flex;
-    gap:10px;
+.header-actions {
+    display: flex;
+    gap: 10px;
 }
 
-.icon-btn{
-    background:var(--card);
-    color:var(--text);
-    border:1px solid var(--border);
-    padding:10px 13px;
-    border-radius:9px;
-    cursor:pointer;
+.icon-btn {
+    background: var(--card);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 10px 13px;
+    border-radius: 9px;
+    cursor: pointer;
 }
 
-.content{
-    padding:35px;
-    max-width:1100px;
-    width:100%;
-    margin:auto;
+.content {
+    padding: 35px;
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
 }
 
-/* WELCOME */
-
-.welcome{
-    text-align:center;
-    margin:55px auto 40px;
+.welcome {
+    text-align: center;
+    margin: 55px auto 40px;
 }
 
-.badge{
-    display:inline-block;
-    padding:8px 15px;
-    background:#8875ff18;
-    color:var(--accent);
-    border-radius:30px;
-    font-size:12px;
-    margin-bottom:20px;
+.badge {
+    display: inline-block;
+    padding: 8px 15px;
+    background: #8875ff18;
+    color: var(--accent);
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 20px;
 }
 
-.welcome h1{
-    font-size:38px;
-    margin-bottom:15px;
+.welcome h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
 }
 
-.welcome h1 span{
-    color:var(--accent);
+.welcome h1 span {
+    color: var(--accent);
 }
 
-.welcome p{
-    color:var(--muted);
-    font-size:15px;
+.welcome p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.6;
 }
 
-/* CHAT */
-
-.chat-box{
-    max-width:760px;
-    margin:35px auto;
+.chat-box {
+    max-width: 760px;
+    margin: 35px auto;
 }
 
-.messages{
-    display:flex;
-    flex-direction:column;
-    gap:15px;
-    margin-bottom:20px;
+.input-box {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
 }
 
-.message{
-    max-width:85%;
-    padding:15px;
-    border-radius:13px;
-    line-height:1.6;
-    white-space:pre-wrap;
-    overflow-wrap:anywhere;
+.input-box input {
+    flex: 1;
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    outline: 0;
+    color: var(--text);
+    padding: 12px;
+    font-size: 15px;
 }
 
-.user{
-    background:#6553ce;
-    color:white;
-    margin-left:auto;
+.send-btn {
+    background: var(--accent);
+    color: white;
+    border: 0;
+    border-radius: 10px;
+    padding: 12px 19px;
+    cursor: pointer;
 }
 
-.bot{
-    background:var(--card);
-    border:1px solid var(--border);
-    margin-right:auto;
+.note {
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+    margin-top: 12px;
 }
 
-.input-box{
-    display:flex;
-    gap:10px;
-    padding:10px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:14px;
+.section-title {
+    margin: 45px 0 18px;
+    font-size: 19px;
 }
 
-.input-box input{
-    flex:1;
-    min-width:0;
-    background:transparent;
-    border:0;
-    outline:0;
-    color:var(--text);
-    padding:12px;
-    font-size:15px;
+.tools {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
 }
 
-.send-btn{
-    background:var(--accent);
-    color:white;
-    border:0;
-    border-radius:10px;
-    padding:12px 19px;
-    cursor:pointer;
+.tool-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 23px;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: .2s;
 }
 
-.note{
-    color:var(--muted);
-    font-size:11px;
-    text-align:center;
-    margin-top:12px;
+.tool-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-3px);
 }
 
-/* TOOLS */
-
-.section-title{
-    margin:45px 0 18px;
-    font-size:19px;
+.tool-icon {
+    font-size: 26px;
+    margin-bottom: 14px;
 }
 
-.tools{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:16px;
+.tool-card h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
 }
 
-.tool-card{
-    background:var(--card);
-    border:1px solid var(--border);
-    padding:23px;
-    border-radius:14px;
-    cursor:pointer;
-    transition:.2s;
+.tool-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
 }
 
-.tool-card:hover{
-    border-color:var(--accent);
-    transform:translateY(-3px);
+.page-section {
+    display: none;
 }
 
-.tool-icon{
-    font-size:26px;
-    margin-bottom:14px;
+.page-section.active {
+    display: block;
 }
 
-.tool-card h3{
-    font-size:15px;
-    margin-bottom:8px;
+.menu-btn {
+    display: none;
 }
 
-.tool-card p{
-    color:var(--muted);
-    font-size:13px;
-    line-height:1.5;
-}
-
-/* MOBILE */
-
-.menu-btn{
-    display:none;
-}
-
-@media(max-width:750px){
-
-    .sidebar{
-        position:fixed;
-        left:-260px;
-        top:0;
-        bottom:0;
-        z-index:10;
-        transition:.25s;
+@media(max-width:750px) {
+    .sidebar {
+        position: fixed;
+        left: -260px;
+        top: 0;
+        bottom: 0;
+        z-index: 10;
+        transition: .25s;
     }
 
-    .sidebar.open{
-        left:0;
+    .sidebar.open {
+        left: 0;
     }
 
-    .menu-btn{
-        display:block;
+    .menu-btn {
+        display: block;
     }
 
-    header{
-        padding:0 15px;
+    header {
+        padding: 0 15px;
     }
 
-    .content{
-        padding:20px 15px;
+    .content {
+        padding: 20px 15px;
     }
 
-    .welcome{
-        margin-top:35px;
+    .welcome {
+        margin-top: 35px;
     }
 
-    .welcome h1{
-        font-size:29px;
+    .welcome h1 {
+        font-size: 29px;
     }
 
-    .tools{
-        grid-template-columns:1fr;
-    }
-
-    .message{
-        max-width:95%;
+    .tools {
+        grid-template-columns: 1fr;
     }
 }
 </style>
@@ -345,8 +309,6 @@ header{
 <body>
 
 <div class="app">
-
-<!-- SIDEBAR -->
 
 <aside class="sidebar" id="sidebar">
 
@@ -358,35 +320,197 @@ header{
     <div class="nav-title">WORKSPACE</div>
 
     <div class="nav">
-
-        <button class="active" onclick="showHome()">
-            🏠 Home
-        </button>
-
-        <button onclick="newChat()">
-            💬 New Chat
-        </button>
-
-        <button onclick="showTools()">
-            ✨ AI Tools
-        </button>
-
+        <button class="active" onclick="showHome()">🏠 Home</button>
+        <button onclick="newChat()">💬 New Chat</button>
+        <button onclick="showTools()">✨ AI Tools</button>
     </div>
 
     <div class="nav-title">PERSONAL</div>
 
     <div class="nav">
-
-        <button onclick="showHistory()">
-            📚 Chat History
-        </button>
-
-        <button onclick="toggleTheme()">
-            🌙 Change Theme
-        </button>
-
+        <button onclick="showHistory()">📚 Chat History</button>
+        <button onclick="toggleTheme()">🌙 Change Theme</button>
     </div>
 
     <div class="sidebar-bottom">
         <div class="nav-title">YOUR AI ASSISTANT</div>
-        <p style
+        <p style="color:var(--muted);font-size:13px;padding:10px;">
+            Powered by NEX AI
+        </p>
+    </div>
+
+</aside>
+
+<main class="main">
+
+<header>
+    <div style="display:flex;align-items:center;gap:12px;">
+        <button class="icon-btn menu-btn" onclick="toggleMenu()">☰</button>
+        <div class="header-title">NEXMATE Workspace</div>
+    </div>
+
+    <div class="header-actions">
+        <button class="icon-btn" onclick="toggleTheme()">🌙</button>
+        <button class="icon-btn" onclick="openAI()">🤖 NEX AI</button>
+    </div>
+</header>
+
+<div class="content">
+
+    <section id="homeSection" class="page-section active">
+
+        <div class="welcome">
+            <div class="badge">✦ YOUR PERSONAL AI WORKSPACE</div>
+
+            <h1>Welcome to <span>NEXMATE</span></h1>
+
+            <p>
+                Your ideas deserve intelligence.<br>
+                Start creating, learning and exploring with NEX AI.
+            </p>
+        </div>
+
+        <div class="chat-box">
+            <div class="input-box">
+                <input
+                    type="text"
+                    id="homeInput"
+                    placeholder="Ask NEX AI anything..."
+                    onkeydown="if(event.key==='Enter') sendToAI()"
+                >
+
+                <button class="send-btn" onclick="sendToAI()">
+                    Send ➤
+                </button>
+            </div>
+
+            <div class="note">
+                NEX AI can make mistakes. Check important information.
+            </div>
+        </div>
+
+        <h2 class="section-title">Explore Your Workspace</h2>
+
+        <div class="tools">
+
+            <div class="tool-card" onclick="openAI()">
+                <div class="tool-icon">🤖</div>
+                <h3>NEX AI Assistant</h3>
+                <p>Chat with your personal AI assistant and explore new ideas.</p>
+            </div>
+
+            <div class="tool-card" onclick="openAI()">
+                <div class="tool-icon">✍️</div>
+                <h3>AI Writing</h3>
+                <p>Get help creating messages, ideas and written content.</p>
+            </div>
+
+            <div class="tool-card" onclick="openAI()">
+                <div class="tool-icon">📚</div>
+                <h3>AI Learning</h3>
+                <p>Explore concepts and get help understanding new topics.</p>
+            </div>
+
+            <div class="tool-card" onclick="openAI()">
+                <div class="tool-icon">💡</div>
+                <h3>Creative Ideas</h3>
+                <p>Explore ideas and discover new possibilities.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="toolsSection" class="page-section">
+        <h2 class="section-title">✨ AI Tools</h2>
+
+        <div class="tools">
+            <div class="tool-card" onclick="openAI()">
+                <div class="tool-icon">🤖</div>
+                <h3>NEX AI Chat</h3>
+                <p>Open your AI assistant.</p>
+            </div>
+
+            <div class="tool-card" onclick="openAI()">
+                <div class="tool-icon">✍️</div>
+                <h3>AI Writing</h3>
+                <p>Get help with writing tasks.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="historySection" class="page-section">
+        <h2 class="section-title">📚 Chat History</h2>
+        <div class="tool-card">
+            <h3>Your conversations</h3>
+            <p>Chat history storage is coming soon.</p>
+        </div>
+    </section>
+
+</div>
+</main>
+</div>
+
+<script>
+
+function openAI() {
+    window.location.href = "/ai.html";
+}
+
+function sendToAI() {
+    const input = document.getElementById("homeInput");
+
+    if (!input.value.trim()) {
+        input.focus();
+        return;
+    }
+
+    openAI();
+}
+
+function showHome() {
+    showSection("homeSection");
+}
+
+function showTools() {
+    showSection("toolsSection");
+}
+
+function showHistory() {
+    showSection("historySection");
+}
+
+function showSection(sectionId) {
+    document.querySelectorAll(".page-section").forEach(section => {
+        section.classList.remove("active");
+    });
+
+    document.getElementById(sectionId).classList.add("active");
+
+    document.querySelectorAll(".nav button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    closeMenu();
+}
+
+function newChat() {
+    openAI();
+}
+
+function toggleTheme() {
+    document.body.classList.toggle("light");
+}
+
+function toggleMenu() {
+    document.getElementById("sidebar").classList.toggle("open");
+}
+
+function closeMenu() {
+    document.getElementById("sidebar").classList.remove("open");
+}
+
+</script>
+
+</body>
+</html>
